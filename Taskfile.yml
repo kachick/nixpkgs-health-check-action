@@ -16,13 +16,19 @@ tasks:
   test:
     cmds:
       - go test ./...
-      - go vet ./...
   fmt:
     cmds:
       - go fmt ./...
       - dprint fmt
+  fix:
+    cmds:
+      - go fix ./...
   lint:
     cmds:
+      - go vet ./...
+      - go fix -diff ./...
+      - go mod tidy -diff
+      - test -z "$(gofmt -l .)"
       - dprint check
       - typos . .github .vscode
       - zizmor --pedantic .

@@ -53,8 +53,7 @@ func NewCommandRunner(binPath string) Runner {
 		cmd.Stderr = &out
 		err := cmd.Run()
 		if err != nil {
-			var exitErr *exec.ExitError
-			if errors.As(err, &exitErr) {
+			if exitErr, ok := errors.AsType[*exec.ExitError](err); ok {
 				return out.String(), exitErr.ExitCode(), nil
 			}
 			return out.String(), -1, fmt.Errorf("run nixpkgs-update-log-checker for %q: %w", pname, err)
