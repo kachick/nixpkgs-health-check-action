@@ -34,13 +34,11 @@ jobs:
             extra-substituters = https://kachick.cachix.org
             extra-trusted-public-keys = kachick.cachix.org-1:7giZGKW03gPFkbde09JNpDKCbDGGwBuU/Z11W/jUtEQ=
       - name: Install direnv
-        run: |
-          url="$(nix eval --raw --impure --expr '(builtins.fromJSON (builtins.readFile ./flake.lock)).nodes.nixpkgs.locked.url')"
-          nix profile add "${url}#direnv"
+        run: nix profile add --inputs-from . nixpkgs#direnv
       - name: Load environment variables
         run: |
           direnv allow .
           direnv export gha > "$GITHUB_ENV"
       - run: nix flake check
       - run: nix flake show
-      - run: nix develop --command task check
+      - run: task check
