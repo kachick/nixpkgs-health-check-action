@@ -61,6 +61,7 @@
                 dprint
                 typos
                 zizmor
+                gh-actions-lock
 
                 gitleaks
               ]

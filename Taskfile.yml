@@ -32,4 +32,5 @@ tasks:
       - dprint check
       - typos . .github .vscode
       - zizmor --pedantic .
+      - gh-actions-lock --verify
       - gitleaks dir . --verbose
