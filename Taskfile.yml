@@ -33,4 +33,5 @@ tasks:
       - typos . .github .vscode
       - zizmor --pedantic .
       - gh-actions-lock --verify
+      - ghadiag
       - gitleaks dir . --verbose

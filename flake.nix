@@ -1,12 +1,17 @@
 {
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    ghadiag = {
+      url = "github:kachick/ghadiag";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      ghadiag,
       ...
     }:
     let
@@ -47,9 +52,8 @@
               CGO_ENABLED = "0";
             };
 
-            buildInputs = (
-              with pkgs;
-              [
+            buildInputs =
+              (with pkgs; [
                 # https://github.com/NixOS/nix/issues/730#issuecomment-162323824
                 bashInteractive
                 findutils # xargs
@@ -64,8 +68,10 @@
                 gh-actions-lock
 
                 gitleaks
-              ]
-            );
+              ])
+              ++ [
+                ghadiag.packages.${system}.default
+              ];
           };
         }
       );
